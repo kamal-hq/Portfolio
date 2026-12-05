@@ -32,29 +32,86 @@ type Project = {
 };
 
 const PROJECTS: Project[] = [
-  // ── Hackathon ────────────────────────────────────────────────────────────────
+  // ── Flagship Live Deployments ────────────────────────────────────────────────
   {
     id: 1,
     title: "Ascend AI",
     description:
-      "Agentic scholarship & career co-pilot built for HEC GenAI Hackathon. Multi-agent CrewAI system with a live web scraper, faculty matcher that drafts cold emails, a research-trend agent pulling from Google Scholar & ArXiv, and a proposal drafter — backed by a 45+ scholarship database.",
-    tags: ["Python", "CrewAI", "LangChain", "ChromaDB", "Streamlit", "Gemini"],
+      "Async AI career and scholarship studio that analyzes a student CV in seconds and streams 11 on-demand research, SOP, faculty outreach, and career capabilities backed by a scholarship knowledge base.",
+    tags: ["FastAPI", "React 19", "Groq", "Redis/RQ", "SQLite"],
     category: "AI / ML",
-    image: "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=800&h=450&fit=crop&auto=format",
+    image: "/projects/ascend-ai.webp",
     githubUrl: "https://github.com/kamal-hq/ascend-ai",
+    liveUrl: "https://ascend-ai-sandy.vercel.app/",
   },
   {
     id: 2,
     title: "AdLens PK",
     description:
-      "Meta Ad Library API analyzer for Pakistani marketers, built for the Alibaba Cloud AI Hackathon. Surfaces competitor ad intelligence, creative patterns, and estimated spend signals from Pakistan's ad landscape.",
-    tags: ["Python", "Meta API", "Alibaba Cloud", "Analytics"],
+      "Longitudinal Pakistani Meta Ad Library intelligence engine tracking COD adoption, WhatsApp funnels, PKR pricing signals, top scaling brands, and 30+ day creative survival.",
+    tags: ["Playwright", "Supabase", "React 19", "Gemini 2.5", "Analytics"],
     category: "Marketing Tech",
-    image: "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=800&h=450&fit=crop&auto=format",
+    image: "/projects/adlens-pk.webp",
     githubUrl: "https://github.com/kamal-hq/adlens-pk",
+    liveUrl: "https://adlens-pk.vercel.app/",
+  },
+  {
+    id: 13,
+    title: "DeskConvert",
+    description:
+      "Privacy-first local PDF and image studio running 100% client-side in the browser via WebAssembly and as a native Windows desktop app — supporting conversion, merge, split, batch compression, OCR, watermarking, and EXIF control.",
+    tags: ["React 19", "TypeScript", "WASM", "PyMuPDF", "WebView2"],
+    category: "Automation",
+    image: "/projects/desk-convert.webp",
+    githubUrl: "https://github.com/kamal-hq/DeskConvert",
+    liveUrl: "https://desk-convert.vercel.app/",
+  },
+  {
+    id: 8,
+    title: "ProspectIQ",
+    description:
+      "Automated B2B agency prospecting and web-presence intelligence engine with Chrome TLS stealth routing, Free-First MX-verified contact waterfalls, 0–100 opportunity scoring, and real-time Supabase cloud dashboards.",
+    tags: ["Python", "curl_cffi", "Supabase Realtime", "React 19", "GitHub Actions"],
+    category: "Automation",
+    image: "/projects/prospectiq.webp",
+    githubUrl: "https://github.com/kamal-hq/prospectiq",
+    liveUrl: "https://kamal-prospectiq.vercel.app/",
+  },
+  {
+    id: 7,
+    title: "Cadence",
+    description:
+      "Full-stack personal productivity, Kanban board, analytics, and calendar-scheduling web app with isolated multi-schema Supabase RLS, AES-256-GCM Google Calendar 2-way sync, and Zod-validated JSON portability.",
+    tags: ["Next.js 15", "React 19", "Supabase RLS", "@dnd-kit", "Google Calendar"],
+    category: "Full-Stack",
+    image: "/projects/cadence.webp",
+    githubUrl: "https://github.com/kamal-hq/cadence",
+    liveUrl: "https://kamal-cadence.vercel.app/",
+  },
+  {
+    id: 9,
+    title: "TypeSimulator",
+    description:
+      "OS-level humanized keystroke automation studio for Windows with log-normal biomechanical cadence, QWERTY typo simulation, Win32 Focus Guard, and an interactive browser sandbox.",
+    tags: ["Python", "PyWebView", "Win32 ctypes", "React 19", "pynput"],
+    category: "Automation",
+    image: "/projects/type-simulator.webp",
+    githubUrl: "https://github.com/kamal-hq/TypeSimulator",
+    liveUrl: "https://type-simulator.vercel.app/",
+  },
+  {
+    id: 14,
+    title: "Engineering Documentation Portal",
+    description:
+      "Centralized technical documentation portal covering architecture guides, operational references, and automated GitHub Actions sync across active AI, data, and desktop engineering systems.",
+    tags: ["React", "TypeScript", "Vite", "GitHub Actions", "Vercel"],
+    category: "Full-Stack",
+    image: "/projects/docs.webp",
+    githubUrl: "https://github.com/kamal-hq/docs",
+    liveUrl: "https://docs-kamal.vercel.app/",
   },
 
-  // ── In Progress ──────────────────────────────────────────────────────────────
+  // ── Quantitative & Data Pipelines ────────────────────────────────────────────
   {
     id: 3,
     title: "13F Institutional Fund Flow Analyzer",
@@ -62,10 +119,21 @@ const PROJECTS: Project[] = [
       "Pulls SEC EDGAR 13F filings to map institutional fund flows, surface position changes, and generate research-grade notes on investment thesis signals. Targeted at FactSet and equity research roles.",
     tags: ["Python", "SEC EDGAR", "SQLite", "Power BI"],
     category: "Data Analytics",
-    status: "In Progress",
     image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800&h=450&fit=crop&auto=format",
     githubUrl: "https://github.com/kamal-hq/sec_13f_analyzer",
   },
+  {
+    id: 15,
+    title: "SEC 13F Autopilot",
+    description:
+      "Human-approved, one-click quarterly SEC 13F-HR update pipeline built on sec_13f_analyzer with deterministic fact grounding, R1–R9 offline numerical validation, Gemini narrative drafting, and PR review gates.",
+    tags: ["Python", "Google GenAI", "SEC EDGAR", "SQLite", "CI/CD"],
+    category: "Automation",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=450&fit=crop&auto=format",
+    githubUrl: "https://github.com/kamal-hq/sec_13f_autopilot",
+  },
+
+  // ── In Progress ──────────────────────────────────────────────────────────────
   {
     id: 4,
     title: "AI-Automated Financial Report Pipeline",
@@ -95,46 +163,6 @@ const PROJECTS: Project[] = [
     category: "Fintech",
     status: "In Progress",
     image: "https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=800&h=450&fit=crop&auto=format",
-  },
-
-  // ── Side Projects ────────────────────────────────────────────────────────────
-  {
-    id: 7,
-    title: "TaskFlow",
-    description:
-      "Full-stack task management app — FastAPI + async SQLAlchemy backend, Kanban board with client-side filters, SVG analytics charts, and a custom Cyber-Precision design system (navy, electric cyan, blueprint grid).",
-    tags: ["FastAPI", "SQLite", "Vanilla JS", "Python"],
-    category: "Full-Stack",
-    image: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=800&h=450&fit=crop&auto=format",
-  },
-  {
-    id: 8,
-    title: "Automated Web Scrapers",
-    description:
-      "Custom scraping and intelligence tools integrating SerpApi, Brave Search, and Hunter APIs for lead generation, data collection, and market research workflows.",
-    tags: ["Python", "SerpApi", "Brave Search", "Hunter API"],
-    category: "Automation",
-    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&h=450&fit=crop&auto=format",
-  },
-  {
-    id: 9,
-    title: "TypeSimulator",
-    description:
-      "Python desktop utility that simulates realistic human keystrokes for automation workflows, built with customtkinter for the GUI and pynput for low-level input control.",
-    tags: ["Python", "customtkinter", "pynput", "Desktop"],
-    category: "Automation",
-    image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=800&h=450&fit=crop&auto=format",
-    githubUrl: "https://github.com/kamal-hq/TypeSimulator",
-  },
-  {
-    id: 13,
-    title: "DeskConvert",
-    description:
-      "Offline Windows desktop utility for PDF and image conversion — supporting PDF/image conversion, merge, split, batch processing, target-size compression, Tesseract OCR, watermarking, and EXIF metadata control with non-destructive staging.",
-    tags: ["Python", "PyMuPDF", "Pillow", "Tesseract OCR", "Desktop"],
-    category: "Automation",
-    image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&h=450&fit=crop&auto=format",
-    githubUrl: "https://github.com/kamal-hq/DeskConvert",
   },
 
   // ── Client & Capstone ────────────────────────────────────────────────────────
@@ -631,6 +659,7 @@ export function ProjectCard({
                 rel="noopener noreferrer"
                 className="w-7 h-7 rounded-full bg-background/80 backdrop-blur flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
                 aria-label={`${p.title} GitHub`}
+                title="GitHub Repository"
               >
                 <Github size={13} />
               </a>
@@ -642,6 +671,7 @@ export function ProjectCard({
                 rel="noopener noreferrer"
                 className="w-7 h-7 rounded-full bg-background/80 backdrop-blur flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
                 aria-label={`${p.title} live link`}
+                title="Live Demo"
               >
                 <ExternalLink size={13} />
               </a>

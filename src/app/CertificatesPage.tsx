@@ -102,6 +102,8 @@ const CERTIFICATES: Cert[] = [
   { id: 70, title: "GMI Career Readiness Mentorship Program", issuer: "Global Mentorship Initiative", year: "Oct 2026", category: "Other", url: "https://credentials.globalmentorship.org/credentials/5b355565-8bac-4181-99c0-802b17f0b30c?preview=1" , image: "/certs/5b355565-8bac-4181-99c0-802b17f0b30c.png"},
   { id: 71, title: "NASA Open Science Essentials", issuer: "NASA / Credly", year: "Nov 2026", category: "Other", url: "https://www.credly.com/badges/4c921438-2205-4974-a436-a6560f970231/public_url" , image: "/certs/OpenScienceEssentials.jpg"},
   { id: 72, title: "NASA Open Science 101", issuer: "NASA / Credly", year: "Nov 2026", category: "Other", url: "https://www.credly.com/badges/4c09bd86-f53a-4853-aa9d-ab57a8f3abef/public_url" , image: "/certs/OpenScience101.jpg"},
+  { id: 73, title: "Graphic Design", issuer: "DigiSkills", year: "Nov 2026", category: "Other", url: "https://digiskills.pk/verify/", verifyCode: "ZNDJKCMMK" , image: "/certs/DSTP_Certificate_ ZNDJKCMMK.jpg"},
+  { id: 74, title: "Video Editing, Animation and Vlogging", issuer: "DigiSkills", year: "Nov 2026", category: "Other", url: "https://digiskills.pk/verify/", verifyCode: "9Y6ETZ3MK" , image: "/certs/DSTP_Certificate_ 9Y6ETZ3MK.jpg"},
 ];
 
 // ─── COMPONENT ───────────────────────────────────────────────────────────────
