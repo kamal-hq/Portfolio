@@ -110,6 +110,39 @@ const PROJECTS: Project[] = [
     githubUrl: "https://github.com/kamal-hq/docs",
     liveUrl: "https://docs-kamal.vercel.app/",
   },
+  {
+    id: 16,
+    title: "Grid World RL Studio",
+    description:
+      "Modular tabular Reinforcement Learning suite (Q-Learning, SARSA, Double Q-Learning) for configurable 2D Grid Worlds with hazards, portals, and slip noise — paired with a live React + TypeScript browser lab.",
+    tags: ["Python", "NumPy", "Q-Learning/SARSA", "React 19", "TypeScript"],
+    category: "AI / ML",
+    image: "/projects/rl-gridworld-qlearning.webp",
+    githubUrl: "https://github.com/kamal-hq/rl-gridworld-qlearning",
+    liveUrl: "https://rl-gridworld-qlearning.vercel.app/",
+  },
+  {
+    id: 17,
+    title: "Booking Engine",
+    description:
+      "Config-driven zero-dependency Java 17 booking and scheduling engine (JDK HttpServer REST API, atomic JSON Store, Swing UI, CLI reports) paired with a dual-mode React 19 + TypeScript dashboard.",
+    tags: ["Java 17", "JDK HttpServer", "React 19", "TypeScript", "JSON Store"],
+    category: "Full-Stack",
+    image: "/projects/booking-engine.webp",
+    githubUrl: "https://github.com/kamal-hq/booking-engine",
+    liveUrl: "https://kamal-booking-engine.vercel.app/",
+  },
+  {
+    id: 18,
+    title: "Front-End Showcase",
+    description:
+      "React 19 + TypeScript portfolio gallery hosting 15 self-contained vanilla HTML/CSS/JS games, apps, and layouts with a responsive iframe live previewer, 9 study notes, and a Python case-sensitive link verifier.",
+    tags: ["React 19", "TypeScript", "Vite 8", "Canvas 2D", "Python CI"],
+    category: "Full-Stack",
+    image: "/projects/frontend-showcase.webp",
+    githubUrl: "https://github.com/kamal-hq/frontend-showcase",
+    liveUrl: "https://kamal-frontend-showcase.vercel.app/",
+  },
 
   // ── Quantitative & Data Pipelines ────────────────────────────────────────────
   {
@@ -1074,7 +1107,7 @@ function Contact() {
             {
               Icon: Mail,
               label: "Email",
-              href: "mailto:mk9633273@gmail.com",
+              href: "mailto:muhammad.kamal.hq@gmail.com",
             },
             {
               Icon: Linkedin,

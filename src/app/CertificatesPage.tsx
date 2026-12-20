@@ -26,6 +26,7 @@ const CERTIFICATES: Cert[] = [
   { id: 45, title: "Google Prompting Essentials Specialization", issuer: "Google / Coursera", year: "Jan 2026", category: "Specializations", url: "https://coursera.org/verify/specialization/4IXLR5OBX1TU" , image: "/certs/Coursera 4IXLR5OBX1TU.jpg"},
   { id: 53, title: "Google Digital Marketing & E-commerce Specialization", issuer: "Google / Coursera", year: "Jan 2026", category: "Specializations", url: "https://coursera.org/verify/specialization/A3WC44SLAHOQ" , image: "/certs/Coursera A3WC44SLAHOQ.jpg"},
   { id: 60, title: "McKinsey Forward Program", issuer: "McKinsey / Credly", year: "Jun 2026", category: "Specializations", url: "https://www.credly.com/badges/38354f21-6d7d-4119-9163-2d739f00d75e" , image: "/certs/Forward20260629-32-qtn9d6.jpg"},
+  { id: 77, title: "Google Advanced Data Analytics", issuer: "Google / Coursera", year: "Dec 2026", category: "Specializations", url: "https://www.coursera.org/account/accomplishments/professional-cert/JB1H7881AMI7" , image: "/certs/Coursera JB1H7881AMI7.jpg"},
 
   // AI & DATA
   { id: 2,  title: "AI For Everyone", issuer: "DeepLearning.AI / Coursera", year: "Jan 2025", category: "AI & Data", url: "https://coursera.org/verify/EWNBBYUCCP9I" , image: "/certs/Coursera EWNBBYUCCP9I.jpg"},
@@ -49,6 +50,9 @@ const CERTIFICATES: Cert[] = [
   { id: 66, title: "Cloud Technical Series", issuer: "Google Cloud / Credly", year: "Aug 2026", category: "AI & Data", url: "https://www.credly.com/badges/7f389389-951a-4846-b637-922a1ab98026/" , image: "/certs/cloud-technical-series.png"},
   { id: 67, title: "The Power of Statistics", issuer: "Google / Coursera", year: "Aug 2026", category: "AI & Data", url: "https://coursera.org/verify/203ZUWST5NPT" , image: "/certs/Coursera 203ZUWST5NPT.jpg"},
   { id: 69, title: "Regression Analysis: Simplify Complex Data Relationships", issuer: "Google / Coursera", year: "Sep 2026", category: "AI & Data", url: "https://coursera.org/verify/Z8ZFC6YXGX92" , image: "/certs/Coursera Z8ZFC6YXGX92.jpg"},
+  { id: 75, title: "The Nuts and Bolts of Machine Learning", issuer: "Google / Coursera", year: "Dec 2026", category: "AI & Data", url: "https://www.coursera.org/account/accomplishments/verify/7CVEBE82I9BZ" , image: "/certs/Coursera 7CVEBE82I9BZ.jpg"},
+  { id: 76, title: "Google Advanced Data Analytics Capstone", issuer: "Google / Coursera", year: "Dec 2026", category: "AI & Data", url: "https://www.coursera.org/account/accomplishments/verify/B9WBKC5Z81Y3" , image: "/certs/Coursera B9WBKC5Z81Y3.jpg"},
+  { id: 78, title: "Google Advanced Data Analytics", issuer: "Google / Skillshop", year: "Dec 2026", category: "AI & Data", url: "https://skillshop.credential.net/f640b727-6ed6-463f-bcdd-58cf40b2a3e3#acc.4cTtXuEi" , image: "/certs/Google Advanced Data Analytics - Muhammad Kamal.jpg"},
 
   // MARKETING
   { id: 42, title: "From Likes to Leads: Interact with Customers Online", issuer: "Google / Coursera", year: "Jan 2026", category: "Marketing", url: "https://coursera.org/verify/SD2JQHOYOKNW" , image: "/certs/Coursera SD2JQHOYOKNW.jpg"},
