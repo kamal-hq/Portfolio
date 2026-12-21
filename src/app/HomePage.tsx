@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { Link } from "react-router";
 import { motion, AnimatePresence } from "motion/react";
 import {
@@ -14,10 +15,21 @@ import {
   BarChart3,
   Megaphone,
   Palette,
+  BookOpen,
+  ChevronLeft,
+  ChevronRight,
   X,
 } from "lucide-react";
 
 // ─── DATA ────────────────────────────────────────────────────────────────────
+
+type BookletPreview = {
+  title: string;
+  subtitle: string;
+  totalPages: number;
+  pdfUrl: string;
+  pages: string[];
+};
 
 type Project = {
   id: number;
@@ -29,6 +41,7 @@ type Project = {
   image: string;
   githubUrl?: string;
   liveUrl?: string;
+  booklets?: BookletPreview[];
 };
 
 const PROJECTS: Project[] = [
@@ -143,6 +156,17 @@ const PROJECTS: Project[] = [
     githubUrl: "https://github.com/kamal-hq/frontend-showcase",
     liveUrl: "https://kamal-frontend-showcase.vercel.app/",
   },
+  {
+    id: 6,
+    title: "Financial Data API",
+    description:
+      "Secured, read-only FastAPI REST service deployed on Render (Docker + CI) exposing reconciled SEC XBRL company financials, TTM peer ratios, and 13F convergence signals via SHA-256 API keys, sliding-window rate limiting, and Power BI / Excel Power Query connectors.",
+    tags: ["FastAPI", "Python", "Docker", "SQLite", "Render"],
+    category: "Fintech",
+    image: "/projects/fin-data-api.webp",
+    githubUrl: "https://github.com/kamal-hq/fin_data_api",
+    liveUrl: "https://fin-data-api.onrender.com/docs",
+  },
 
   // ── Quantitative & Data Pipelines ────────────────────────────────────────────
   {
@@ -165,37 +189,57 @@ const PROJECTS: Project[] = [
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=450&fit=crop&auto=format",
     githubUrl: "https://github.com/kamal-hq/sec_13f_autopilot",
   },
-
-  // ── In Progress ──────────────────────────────────────────────────────────────
   {
     id: 4,
     title: "AI-Automated Financial Report Pipeline",
     description:
-      "End-to-end pipeline that ingests, parses, and summarizes financial reports using AI APIs — automating analyst prep work with measurable time savings. Built targeting HBL and banking BA roles.",
-    tags: ["Python", "AI API", "Automation", "NLP"],
+      "End-to-end FP&A pipeline ingesting 23 quarters of SEC EDGAR XBRL facts across 5 Consumer Staples peers (8/8 accounting integrity gates, $0.00 balance-sheet diff), outperforming seasonal naive forecasts on 5/5 peers, and generating live-formula Excel packs, PDF reports, and R1–R8 fact-validated Gemini commentary.",
+    tags: ["Python", "SEC XBRL", "SQLite", "Gemini", "ReportLab"],
     category: "AI / ML",
-    status: "In Progress",
-    image: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=800&h=450&fit=crop&auto=format",
+    image: "/projects/fin-report-pipeline.webp",
+    githubUrl: "https://github.com/kamal-hq/fin_report_pipeline",
   },
   {
     id: 5,
-    title: "Business Problem Dashboard",
+    title: "Customer Retention & Campaign ROI Analytics",
     description:
-      "Problem-first Power BI dashboard covering retail performance, credit risk, and marketing ROI scenarios — built to demonstrate consulting-grade analytical thinking for Daraz and HBL roles.",
-    tags: ["Power BI", "SQL", "DAX", "Data Modeling"],
+      "E-commerce retention and campaign economics study across 99,441 Olist orders — pairing a reconciled 6-table SQLite star schema (17/17 control checks), SQL cohort/RFM/funnel analytics, logistic regression drivers, a live-formula Excel ROI simulator, a 3-page Power BI dashboard, and a 2-page decision memo.",
+    tags: ["Power BI", "SQL", "Python", "Logit", "Excel"],
     category: "Data Analytics",
+    image: "/projects/retention-roi-analytics.webp",
+    githubUrl: "https://github.com/kamal-hq/retention_roi_analytics",
+  },
+
+  // ── In Progress ──────────────────────────────────────────────────────────────
+  {
+    id: 19,
+    title: "AI Call Agent",
+    description:
+      "Autonomous AI voice call agent designed to handle inbound and outbound calls with real-time speech-to-text, LLM tool-calling workflows, and natural conversational voice synthesis.",
+    tags: ["Python", "Voice AI", "LLM", "STT / TTS", "Automation"],
+    category: "AI / ML",
     status: "In Progress",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=450&fit=crop&auto=format",
+    image: "https://images.unsplash.com/photo-1589254065878-42c9da997008?w=800&h=450&fit=crop&auto=format",
   },
   {
-    id: 6,
-    title: "Financial API Integration Demo",
+    id: 20,
+    title: "Google Advanced Data Analytics Capstone",
     description:
-      "REST API integration demo building live financial data pipelines with Python and cloud-light deployment. Designed to showcase engineering competency for Deloitte and fintech roles.",
-    tags: ["REST API", "Python", "FastAPI", "Cloud"],
-    category: "Fintech",
+      "End-to-end predictive modeling and exploratory data analysis capstone from the Google Advanced Data Analytics Professional Certificate — currently being packaged with reproducible notebooks and executive insights.",
+    tags: ["Python", "scikit-learn", "Pandas", "EDA", "Machine Learning"],
+    category: "Data Analytics",
     status: "In Progress",
-    image: "https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=800&h=450&fit=crop&auto=format",
+    image: "https://images.unsplash.com/photo-1543286386-713bdd548da4?w=800&h=450&fit=crop&auto=format",
+  },
+  {
+    id: 12,
+    title: "Python Data Analysis Capstone",
+    description:
+      "Coursera capstone covering a full data pipeline: retrieving live data from APIs, processing with Python and Pandas, and building interactive visualizations — completed as part of the Python for Everybody Specialization.",
+    tags: ["Python", "Pandas", "Matplotlib", "APIs"],
+    category: "Data Analytics",
+    status: "In Progress",
+    image: "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=800&h=450&fit=crop&auto=format",
   },
 
   // ── Client & Capstone ────────────────────────────────────────────────────────
@@ -212,19 +256,54 @@ const PROJECTS: Project[] = [
     id: 11,
     title: "Brand Booklets & Print Collateral",
     description:
-      "Designed 3 professional brand booklets and full print collateral suites (flyers, standees, visiting cards) for SME clients through TriSyn Media — covering identity, messaging, and production-ready print files.",
+      "Designed 3 complete multi-page booklets — the Muse By Seen artisan product catalogue, WWIC Cohort-III annual incubation booklet, and the BIC USA Exchange Program record — covering editorial layout, visual identity, and print-ready production.",
     tags: ["Canva", "Adobe Suite", "Brand Design", "Print"],
     category: "Design",
-    image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&h=450&fit=crop&auto=format",
-  },
-  {
-    id: 12,
-    title: "Python Data Analysis Capstone",
-    description:
-      "Coursera capstone covering a full data pipeline: retrieving live data from APIs, processing with Python and Pandas, and building interactive visualizations — completed as part of the Python for Everybody Specialization.",
-    tags: ["Python", "Pandas", "Matplotlib", "APIs"],
-    category: "Data Analytics",
-    image: "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=800&h=450&fit=crop&auto=format",
+    image: "/projects/brand-booklets.webp",
+    booklets: [
+      {
+        title: "Muse By Seen",
+        subtitle: "Artisan Product Catalogue",
+        totalPages: 30,
+        pdfUrl: "/booklets/Muse%20By%20Seen%20-%20Booklet.pdf",
+        pages: [
+          "/booklets/previews/muse-by-seen-p1.webp",
+          "/booklets/previews/muse-by-seen-p2.webp",
+          "/booklets/previews/muse-by-seen-p3.webp",
+          "/booklets/previews/muse-by-seen-p4.webp",
+          "/booklets/previews/muse-by-seen-p5.webp",
+          "/booklets/previews/muse-by-seen-p6.webp",
+        ],
+      },
+      {
+        title: "WWIC Cohort-III",
+        subtitle: "Annual Incubation Booklet",
+        totalPages: 73,
+        pdfUrl: "/booklets/Booklet%20(Cohort-III).pdf",
+        pages: [
+          "/booklets/previews/cohort-iii-p1.webp",
+          "/booklets/previews/cohort-iii-p2.webp",
+          "/booklets/previews/cohort-iii-p3.webp",
+          "/booklets/previews/cohort-iii-p4.webp",
+          "/booklets/previews/cohort-iii-p5.webp",
+          "/booklets/previews/cohort-iii-p6.webp",
+        ],
+      },
+      {
+        title: "Exchange Program",
+        subtitle: "BIC USA Capacity-Building Record",
+        totalPages: 28,
+        pdfUrl: "/booklets/EXCHANGE%20PROGRAM%20-%20Record.pdf",
+        pages: [
+          "/booklets/previews/exchange-program-p1.webp",
+          "/booklets/previews/exchange-program-p2.webp",
+          "/booklets/previews/exchange-program-p3.webp",
+          "/booklets/previews/exchange-program-p4.webp",
+          "/booklets/previews/exchange-program-p5.webp",
+          "/booklets/previews/exchange-program-p6.webp",
+        ],
+      },
+    ],
   },
 ];
 
@@ -340,6 +419,14 @@ const SKILL_GROUPS = [
 ];
 
 const CERTIFICATES_FEATURED = [
+  {
+    id: 6,
+    title: "Google Advanced Data Analytics",
+    issuer: "Google / Coursera",
+    year: "Dec 2026",
+    url: "https://www.coursera.org/account/accomplishments/professional-cert/JB1H7881AMI7",
+    image: "/certs/Coursera JB1H7881AMI7.jpg"
+  },
   {
     id: 1,
     title: "McKinsey Forward Program",
@@ -650,6 +737,159 @@ function Walkthrough() {
   );
 }
 
+function BookletShowcaseModal({
+  booklets,
+  onClose,
+}: {
+  booklets: BookletPreview[];
+  onClose: () => void;
+}) {
+  const [bookletIdx, setBookletIdx] = useState(0);
+  const [pageIdx, setPageIdx] = useState(0);
+
+  const active = booklets[bookletIdx];
+  const totalPreviews = active.pages.length;
+
+  useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+      else if (e.key === "ArrowLeft") setPageIdx((i) => Math.max(0, i - 1));
+      else if (e.key === "ArrowRight") setPageIdx((i) => Math.min(totalPreviews - 1, i + 1));
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [onClose, totalPreviews]);
+
+  const handleSelectBooklet = (idx: number) => {
+    setBookletIdx(idx);
+    setPageIdx(0);
+  };
+
+  return createPortal(
+    <div
+      className="fixed inset-0 z-50 flex flex-col bg-background/95 backdrop-blur-md p-4 sm:p-6"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Brand Booklets Preview"
+    >
+      {/* Top Bar */}
+      <div
+        className="w-full max-w-6xl mx-auto flex items-center justify-between gap-3 flex-wrap pb-3 border-b border-border"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
+          {booklets.map((b, idx) => (
+            <button
+              key={b.title}
+              type="button"
+              onClick={() => handleSelectBooklet(idx)}
+              className={`flex-none px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer ${
+                idx === bookletIdx
+                  ? "bg-primary text-primary-foreground"
+                  : "bg-card border border-border text-muted-foreground hover:border-primary/40 hover:text-foreground"
+              }`}
+            >
+              {b.title}
+            </button>
+          ))}
+        </div>
+
+        <div className="flex items-center gap-2">
+          <a
+            href={active.pdfUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary hover:bg-primary/15 text-foreground hover:text-primary text-xs font-semibold transition-colors"
+          >
+            Open Full PDF <ExternalLink size={12} />
+          </a>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close preview"
+            className="bg-secondary/80 hover:bg-secondary text-foreground p-2 rounded-full transition-colors cursor-pointer"
+          >
+            <X size={18} />
+          </button>
+        </div>
+      </div>
+
+      {/* Main Viewer */}
+      <div
+        className="flex-1 w-full max-w-6xl mx-auto flex flex-col items-center justify-center min-h-0 py-3 gap-3"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="text-center">
+          <p className="text-foreground font-semibold text-sm">{active.subtitle}</p>
+          <p className="text-muted-foreground text-xs mt-0.5 tabular-nums">
+            Preview {pageIdx + 1} / {totalPreviews} · {active.totalPages} pages total
+          </p>
+        </div>
+
+        <div className="relative flex-1 w-full min-h-0 flex items-center justify-center gap-3">
+          <button
+            type="button"
+            onClick={() => setPageIdx((i) => Math.max(0, i - 1))}
+            disabled={pageIdx === 0}
+            aria-label="Previous page"
+            className="flex-none p-2 rounded-full bg-card border border-border text-foreground hover:border-primary/50 disabled:opacity-30 disabled:pointer-events-none transition-all cursor-pointer"
+          >
+            <ChevronLeft size={20} />
+          </button>
+
+          <img
+            key={`${bookletIdx}-${pageIdx}`}
+            src={active.pages[pageIdx]}
+            alt={`${active.title} preview page ${pageIdx + 1}`}
+            className="max-h-[60vh] sm:max-h-[65vh] max-w-[calc(100%-6rem)] w-auto object-contain rounded-lg shadow-2xl border border-border bg-card"
+          />
+
+          <button
+            type="button"
+            onClick={() => setPageIdx((i) => Math.min(totalPreviews - 1, i + 1))}
+            disabled={pageIdx === totalPreviews - 1}
+            aria-label="Next page"
+            className="flex-none p-2 rounded-full bg-card border border-border text-foreground hover:border-primary/50 disabled:opacity-30 disabled:pointer-events-none transition-all cursor-pointer"
+          >
+            <ChevronRight size={20} />
+          </button>
+        </div>
+
+        {/* Thumbnail Strip */}
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar max-w-full pt-1">
+          {active.pages.map((src, idx) => (
+            <button
+              key={src}
+              type="button"
+              onClick={() => setPageIdx(idx)}
+              aria-label={`View page ${idx + 1}`}
+              className={`flex-none h-14 sm:h-16 aspect-[3/4] rounded-md overflow-hidden border transition-all cursor-pointer ${
+                idx === pageIdx
+                  ? "border-primary ring-2 ring-primary/40 opacity-100"
+                  : "border-border opacity-60 hover:opacity-100"
+              }`}
+            >
+              <img
+                src={src}
+                alt={`${active.title} thumb ${idx + 1}`}
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>,
+    document.body
+  );
+}
+
 export function ProjectCard({
   p,
   i = 0,
@@ -659,12 +899,18 @@ export function ProjectCard({
   i?: number;
   lazy?: boolean;
 }) {
+  const [showBooklets, setShowBooklets] = useState(false);
+  const hasBooklets = Boolean(p.booklets && p.booklets.length > 0);
+
   return (
     <motion.article
       {...fadeUp(i * 0.04)}
       className="group bg-card border border-border rounded-xl overflow-hidden flex flex-col hover:border-primary/40 hover:-translate-y-1 transition-all duration-300"
     >
-      <div className="relative w-full aspect-video overflow-hidden bg-secondary">
+      <div
+        className={`relative w-full aspect-video overflow-hidden bg-secondary ${hasBooklets ? "cursor-pointer" : ""}`}
+        onClick={hasBooklets ? () => setShowBooklets(true) : undefined}
+      >
         <img
           src={p.image}
           width={800}
@@ -683,13 +929,29 @@ export function ProjectCard({
             In Progress
           </span>
         )}
-        {(p.githubUrl || p.liveUrl) && (
+        {(p.githubUrl || p.liveUrl || hasBooklets) && (
           <div className="absolute top-3 right-3 flex gap-1.5 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
+            {hasBooklets && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setShowBooklets(true);
+                }}
+                className="h-7 px-2.5 rounded-full bg-background/80 backdrop-blur flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                aria-label={`Preview ${p.title}`}
+                title="Preview Booklets"
+              >
+                <BookOpen size={13} />
+                <span>Preview</span>
+              </button>
+            )}
             {p.githubUrl && (
               <a
                 href={p.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
                 className="w-7 h-7 rounded-full bg-background/80 backdrop-blur flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
                 aria-label={`${p.title} GitHub`}
                 title="GitHub Repository"
@@ -702,6 +964,7 @@ export function ProjectCard({
                 href={p.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
                 className="w-7 h-7 rounded-full bg-background/80 backdrop-blur flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
                 aria-label={`${p.title} live link`}
                 title="Live Demo"
@@ -712,6 +975,13 @@ export function ProjectCard({
           </div>
         )}
       </div>
+
+      {showBooklets && p.booklets && (
+        <BookletShowcaseModal
+          booklets={p.booklets}
+          onClose={() => setShowBooklets(false)}
+        />
+      )}
 
       <div className="p-5 flex flex-col gap-3 flex-1">
         <h3
