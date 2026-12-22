@@ -52,7 +52,6 @@ const CERTIFICATES: Cert[] = [
   { id: 69, title: "Regression Analysis: Simplify Complex Data Relationships", issuer: "Google / Coursera", year: "Sep 2026", category: "AI & Data", url: "https://coursera.org/verify/Z8ZFC6YXGX92" , image: "/certs/Coursera Z8ZFC6YXGX92.jpg"},
   { id: 75, title: "The Nuts and Bolts of Machine Learning", issuer: "Google / Coursera", year: "Dec 2026", category: "AI & Data", url: "https://www.coursera.org/account/accomplishments/verify/7CVEBE82I9BZ" , image: "/certs/Coursera 7CVEBE82I9BZ.jpg"},
   { id: 76, title: "Google Advanced Data Analytics Capstone", issuer: "Google / Coursera", year: "Dec 2026", category: "AI & Data", url: "https://www.coursera.org/account/accomplishments/verify/B9WBKC5Z81Y3" , image: "/certs/Coursera B9WBKC5Z81Y3.jpg"},
-  { id: 78, title: "Google Advanced Data Analytics", issuer: "Google / Skillshop", year: "Dec 2026", category: "AI & Data", url: "https://skillshop.credential.net/f640b727-6ed6-463f-bcdd-58cf40b2a3e3#acc.4cTtXuEi" , image: "/certs/Google Advanced Data Analytics - Muhammad Kamal.jpg"},
 
   // MARKETING
   { id: 42, title: "From Likes to Leads: Interact with Customers Online", issuer: "Google / Coursera", year: "Jan 2026", category: "Marketing", url: "https://coursera.org/verify/SD2JQHOYOKNW" , image: "/certs/Coursera SD2JQHOYOKNW.jpg"},
@@ -64,6 +63,7 @@ const CERTIFICATES: Cert[] = [
   { id: 54, title: "Accelerate Your Job Search with AI", issuer: "Google / Coursera", year: "Jan 2026", category: "Marketing", url: "https://coursera.org/verify/AONGLEPEM2IW" , image: "/certs/Coursera AONGLEPEM2IW.jpg"},
   { id: 55, title: "Satisfaction Guaranteed: Develop Customer Loyalty Online", issuer: "Google / Coursera", year: "Jan 2026", category: "Marketing", url: "https://coursera.org/verify/W1MT511WBZFX" , image: "/certs/Coursera W1MT511WBZFX.jpg"},
   { id: 62, title: "Writing with Impact", issuer: "LinkedIn Learning", year: "Jul 2026", category: "Marketing", url: "https://www.linkedin.com/learning/certificates/97f163b9d45b9280c0921892d2e83700155fbe63b8a560bd784d810de6ee1548" , image: "/certs/CertificateOfCompletion_Writing with Impact.jpg"},
+  { id: 78, title: "Google Ads Display Certification", issuer: "Google / Skillshop", year: "Dec 2026", category: "Marketing", url: "https://skillshop.credential.net/f640b727-6ed6-463f-bcdd-58cf40b2a3e3#acc.4cTtXuEi" , image: "/certs/Google Ads Display Certification - Muhammad Kamal.jpg"},
 
   // PYTHON & DEV
   { id: 3,  title: "Programming for Everybody (Getting Started with Python)", issuer: "Univ. of Michigan / Coursera", year: "Jan 2025", category: "Python & Dev", url: "https://coursera.org/verify/LAWEY10XG3GG" , image: "/certs/Coursera LAWEY10XG3GG.jpg"},
