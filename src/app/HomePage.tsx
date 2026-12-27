@@ -58,6 +58,16 @@ const PROJECTS: Project[] = [
     liveUrl: "https://ascend-ai-sandy.vercel.app/",
   },
   {
+    id: 19,
+    title: "AI Call Agent",
+    description:
+      "Hybrid Realtime + TwiML AI phone receptionist and VoxDesk voice operations console featuring neural edge-tts voice synthesis, echo-gated browser softphone, free-first + paid LLM tool calling, 8 scheduling/FAQ tools, and Java Booking Engine integration.",
+    tags: ["FastAPI", "Twilio Voice", "WebSockets", "edge-tts", "React 19"],
+    category: "AI / ML",
+    image: "/projects/ai-call-agent.webp",
+    githubUrl: "https://github.com/kamal-hq/ai-call-agent",
+  },
+  {
     id: 2,
     title: "AdLens PK",
     description:
@@ -211,16 +221,6 @@ const PROJECTS: Project[] = [
   },
 
   // ── In Progress ──────────────────────────────────────────────────────────────
-  {
-    id: 19,
-    title: "AI Call Agent",
-    description:
-      "Autonomous AI voice call agent designed to handle inbound and outbound calls with real-time speech-to-text, LLM tool-calling workflows, and natural conversational voice synthesis.",
-    tags: ["Python", "Voice AI", "LLM", "STT / TTS", "Automation"],
-    category: "AI / ML",
-    status: "In Progress",
-    image: "https://images.unsplash.com/photo-1589254065878-42c9da997008?w=800&h=450&fit=crop&auto=format",
-  },
   {
     id: 20,
     title: "Google Advanced Data Analytics Capstone",
