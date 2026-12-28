@@ -66,6 +66,7 @@ const PROJECTS: Project[] = [
     category: "AI / ML",
     image: "/projects/ai-call-agent.webp",
     githubUrl: "https://github.com/kamal-hq/ai-call-agent",
+    liveUrl: "https://kamal-ai-call-agent.vercel.app/",
   },
   {
     id: 2,
